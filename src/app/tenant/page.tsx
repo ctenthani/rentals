@@ -282,9 +282,9 @@ export default function TenantPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/30 to-sky-50">
       <header className="bg-white border-b sticky top-0 z-30">
-        <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-lg mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center justify-between">
           <p className="font-bold truncate">{landlord?.business_name || "My rent"}</p>
-          <div className="flex gap-2 text-xs">
+          <div className="flex flex-wrap gap-3 text-xs">
             {isAlsoLandlord && (
               <Link href="/dashboard" className="text-emerald-700 font-semibold">
                 Landlord
@@ -319,7 +319,7 @@ export default function TenantPage() {
               ))}
             </select>
           )}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {(["home", "pay", "issues"] as const).map((k) => (
               <button
                 key={k}

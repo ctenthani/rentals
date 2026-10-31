@@ -152,7 +152,7 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b">
-        <div className="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-xl mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center justify-between">
           <Link href="/dashboard" className="text-sm text-slate-600">
             ← Dashboard
           </Link>

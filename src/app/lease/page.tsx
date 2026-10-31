@@ -281,12 +281,12 @@ export default function LeasePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-emerald-50 to-sky-50">
       <header className="bg-white/90 backdrop-blur border-b sticky top-0 z-30 print:hidden">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-3xl mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center justify-between">
           <Link href={tenantMode ? "/tenant" : "/dashboard"} className="text-sm text-slate-600">
             ← Back
           </Link>
           <p className="font-bold">Lease</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button onClick={() => window.print()} className="border px-3 py-1.5 rounded-xl text-sm">
               Print / PDF
             </button>

@@ -6,7 +6,7 @@ export default function HelpPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/40 to-sky-50">
       <header className="bg-white border-b sticky top-0 z-30">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-3xl mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center justify-between">
           <Link href="/dashboard" className="text-sm text-slate-600">← Back</Link>
           <p className="font-bold">How to use Rentozi</p>
           <Link href="/auth/login" className="text-sm text-emerald-700">Sign in</Link>

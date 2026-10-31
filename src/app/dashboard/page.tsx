@@ -314,7 +314,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/40 to-sky-50">
       <header className="bg-white/90 backdrop-blur border-b border-emerald-100 sticky top-0 z-40">
         <div className="w-full px-4 lg:px-8">
-          <div className="flex items-center justify-between h-14 gap-2">
+          <div className="flex flex-col items-stretch justify-between gap-3 py-3 lg:min-h-14 lg:flex-row lg:items-center">
             <div>
               <p className="font-bold text-slate-900 text-sm sm:text-base">{businessName}</p>
               <p className="text-[11px] text-slate-500 truncate max-w-[220px]">
@@ -322,7 +322,7 @@ export default function DashboardPage() {
                 {userEmail}
               </p>
             </div>
-            <nav className="flex flex-wrap items-center gap-1 text-xs">
+            <nav aria-label="Main navigation" className="grid grid-cols-3 gap-1 text-xs sm:flex sm:flex-wrap sm:items-center lg:justify-end rentozi-nav">
               <Link href="/dashboard" className="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-semibold">
                 Dashboard
               </Link>

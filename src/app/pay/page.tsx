@@ -155,7 +155,7 @@ export default function TenantPayPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b">
-        <div className="max-w-lg mx-auto px-4 h-14 flex items-center gap-4">
+        <div className="max-w-lg mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center gap-4">
           <Link href="/tenant" className="text-sm text-slate-600">
             ← Back
           </Link>

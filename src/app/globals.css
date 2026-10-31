@@ -9,3 +9,18 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
 }
+
+/* Keep portrait navigation in the viewport with room for touch targets. */
+.rentozi-nav { min-width: 0; }
+.rentozi-nav > a, .rentozi-nav > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+header { overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  .rentozi-nav > a, .rentozi-nav > button { min-height: 36px; }
+}

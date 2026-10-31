@@ -72,7 +72,7 @@ export default function RemindersPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center gap-4">
+        <div className="max-w-3xl mx-auto px-4 min-h-14 py-3 flex flex-wrap items-center gap-4">
           <Link href="/dashboard" className="text-slate-600 text-sm">
             ← Dashboard
           </Link>
