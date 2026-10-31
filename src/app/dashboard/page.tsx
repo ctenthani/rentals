@@ -6,7 +6,6 @@ import { supabase } from "@/lib/supabase";
 import { invokeRentozi } from "@/lib/messaging";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import IssueInbox from "@/components/IssueInbox";
 import {anticipatedRent} from "@/lib/rent-forecast";
 
 
@@ -100,6 +99,7 @@ export default function DashboardPage() {
   const [notice,setNotice]=useState("");
   const [isAlsoTenant, setIsAlsoTenant] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
+  const [tenantReplyCount,setTenantReplyCount]=useState(0);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<any | null>(null);
   const [saving, setSaving] = useState(false);
@@ -183,6 +183,10 @@ export default function DashboardPage() {
       setPendingCount(count || 0);
     }
 
+    if(tenantIds.length){
+      const {count}=await supabase.from('tenant_issue_replies').select('id,tenant_issues!inner(tenant_id)',{count:'exact',head:true}).in('tenant_issues.tenant_id',tenantIds).eq('author_role','tenant');
+      setTenantReplyCount(count||0);
+    }
     setRows(
       (tenants || []).map((t: any) => {
         const house = houses.find((h) => h.id === t.house_id);
@@ -347,6 +351,7 @@ export default function DashboardPage() {
               <Link href="/record-payment" className="px-2.5 py-1.5 rounded-lg text-slate-600">
                 Record
               </Link>
+              <Link href="/issues" className="px-2.5 py-1.5 rounded-lg text-slate-600">Tenant replies{tenantReplyCount>0?` (${tenantReplyCount})`:""}</Link>
               <Link href="/payments" className="px-2.5 py-1.5 rounded-lg text-slate-600">
                 Payments
               </Link>
@@ -389,7 +394,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <IssueInbox manager tenantLabels={Object.fromEntries(rows.map(r=>[r.id,`${r.full_name} · ${r.house_code}`]))}/>
         <div className="flex justify-between items-center">
           <h2 className="font-bold">Houses &amp; Tenants</h2>
           <button onClick={() => setShowAdd(true)} className="bg-emerald-600 text-white text-sm font-semibold px-3 py-2 rounded-xl">
