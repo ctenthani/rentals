@@ -376,7 +376,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="bg-white rounded-2xl border p-4">
             <label className="text-[11px] uppercase text-slate-500 font-semibold">Rent still due in <input aria-label="Forecast month" type="month" min={new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Blantyre"}).slice(0,7)} value={forecastMonth} onChange={e=>e.target.value&&setForecastMonth(e.target.value)}/></label>
-            <p className="text-lg font-bold text-emerald-700">{formatMK(totals.expected)}</p><p className="text-xs text-slate-500">Based on next due dates; advance-paid months excluded. Arrears shown separately.</p>
+            <p className="text-lg font-bold text-emerald-700">{formatMK(totals.expected)}</p><p className="text-xs text-slate-500">Full cycle payment in its due month (monthly rent × cycle months), less recorded credit. Other covered months show zero. Arrears shown separately.</p>
           </div>
           <div className="bg-white rounded-2xl border p-4">
             <p className="text-[11px] uppercase text-slate-500 font-semibold">Outstanding</p>
